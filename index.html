@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>🐾 Our Pet Store</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #0f0f14;
+      color: #f0f0f8;
+      min-height: 100vh
+    }
+
+    :root {
+      --bg: #0f0f14;
+      --card: #1a1a24;
+      --ch: #22223a;
+      --bd: #2a2a3d;
+      --tx: #f0f0f8;
+      --ts: #9090b0;
+      --tm: #5a5a7a;
+      --ac: #7c5cfc;
+      --th: #13131e;
+      --ib: #13131e;
+      --gr: #22c55e;
+      --rd: #ef4444;
+      --or: #f59e0b;
+      --bl: #3b82f6
+    }
+
+    body.light {
+      --bg: #f4f4fb;
+      --card: #fff;
+      --ch: #f0f0fa;
+      --bd: #e0e0ef;
+      --tx: #1a1a2e;
+      --ts: #4a4a6a;
+      --tm: #8a8aaa;
+      --th: #f8f8ff;
+      --ib: #f8f8ff
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--bd);
+      border-radius: 10px
+    }
+
+    input,
+    select,
+    textarea {
+      font-family: inherit
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid var(--ac);
+      outline-offset: -1px
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-8px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(14px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    @keyframes fadeBg {
+      from {
+        opacity: 0
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    @media print {
+      .np {
+        display: none !important
+      }
+    }
+
+    #app {
+      display: flex;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--tx);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    #sb {
+      width: 240px;
+      flex-shrink: 0;
+      background: var(--card);
+      border-right: 1px solid var(--bd);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      transition: transform .3s ease, width .25s ease;
+      overflow: hidden;
+      z-index: 250
+    }
+
+    #sb.col {
+      width: 64px
+    }
+
+    .sb-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .6);
+      z-index: 240;
+      backdrop-filter: blur(3px);
+      animation: fadeBg .2s ease
+    }
+
+    #main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0
+    }
+
+    #bar {
+      background: var(--card);
+      border-bottom: 1px solid var(--bd);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 50
+    }
+
+    .bar-title {
+      font-size: 19px;
+      font-weight: 700;
+      font-family: "'Playfair Display',serif";
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #pg {
+      flex: 1;
+      padding: 24px;
+      animation: slideIn .25s ease;
+      overflow-x: hidden
+    }
+
+    .sbl {
+      padding: 18px 16px;
+      border-bottom: 1px solid var(--bd);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0
+    }
+
+    .sbi {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--ac);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0
+    }
+
+    .sbn {
+      font-weight: 800;
+      font-size: 13px;
+      font-family: 'Playfair Display', serif;
+      line-height: 1.3;
+      white-space: nowrap
+    }
+
+    .sbsub {
+      font-size: 10px;
+      color: var(--tm)
+    }
+
+    .sbnav {
+      flex: 1;
+      padding: 12px 8px;
+      overflow-y: auto
+    }
+
+    .sbbt {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--ts);
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 2px;
+      text-align: left;
+      transition: all .15s;
+      white-space: nowrap;
+      overflow: hidden
+    }
+
+    .sbbt:hover {
+      background: var(--ch);
+      color: var(--tx)
+    }
+
+    .sbbt.on {
+      background: var(--ac);
+      color: #fff
+    }
+
+    .sbft {
+      padding: 12px 8px;
+      border-top: 1px solid var(--bd);
+      flex-shrink: 0
+    }
+
+    .sbu {
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      background: var(--ch)
+    }
+
+    .sbact {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--ts);
+      font-size: 14px;
+      margin-bottom: 2px
+    }
+
+    .sbact.red {
+      color: var(--rd)
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--bd)
+    }
+
+    .ch {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--bd);
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .cb {
+      padding: 18px 20px
+    }
+
+    .sgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(178px, 1fr));
+      gap: 16px
+    }
+
+    .sc {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px 22px;
+      border: 1px solid var(--bd)
+    }
+
+    .sci {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 10px
+    }
+
+    .scv {
+      font-size: 22px;
+      font-weight: 800;
+      font-family: 'Playfair Display', serif;
+      line-height: 1.2
+    }
+
+    .scl {
+      font-size: 13px;
+      color: var(--tm);
+      margin-top: 3px
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      transition: opacity .15s;
+      font-size: 14px;
+      padding: 9px 18px
+    }
+
+    .btn:hover {
+      opacity: .85
+    }
+
+    .bsm {
+      padding: 6px 12px;
+      font-size: 13px
+    }
+
+    .blg {
+      padding: 12px 24px;
+      font-size: 15px
+    }
+
+    .bpr {
+      background: var(--ac);
+      color: #fff
+    }
+
+    .bdn {
+      background: var(--rd);
+      color: #fff
+    }
+
+    .bsc {
+      background: var(--gr);
+      color: #fff
+    }
+
+    .bgh {
+      background: transparent;
+      color: var(--ts);
+      border: 1.5px solid var(--bd)
+    }
+
+    .bfw {
+      width: 100%;
+      justify-content: center
+    }
+
+    .bic {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      justify-content: center;
+      border-radius: 8px
+    }
+
+    .bdg {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap
+    }
+
+    .fld {
+      margin-bottom: 14px;
+      width: 100%;
+    }
+
+    .fld label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ts)
+    }
+
+    .req {
+      color: var(--rd)
+    }
+
+    .ferr {
+      font-size: 12px;
+      color: var(--rd);
+      margin-top: 3px
+    }
+
+    .inp {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--bd);
+      background: var(--ib);
+      color: var(--tx);
+      font-size: 14px
+    }
+
+    .inp:focus {
+      border-color: var(--ac);
+      outline: none
+    }
+
+    select.inp {
+      cursor: pointer
+    }
+
+    textarea.inp {
+      resize: vertical;
+      min-height: 65px
+    }
+
+    .fg2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 14px
+    }
+
+    .twrap {
+      overflow-x: auto;
+      width: 100%;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px
+    }
+
+    thead tr {
+      background: var(--th)
+    }
+
+    th {
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 700;
+      color: var(--ts);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      white-space: nowrap
+    }
+
+    td {
+      padding: 11px 14px;
+      color: var(--tx);
+      vertical-align: middle;
+      border-bottom: 1px solid var(--bd);
+      white-space: nowrap
+    }
+
+    tbody tr:hover {
+      background: var(--ch)
+    }
+
+    .erow {
+      text-align: center;
+      padding: 40px !important;
+      color: var(--tm)
+    }
+
+    .mo {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .65);
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      backdrop-filter: blur(4px);
+      animation: fadeIn .2s ease
+    }
+
+    .mb {
+      background: var(--card);
+      border-radius: 16px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .5);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mh {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--bd);
+      flex-shrink: 0
+    }
+
+    .mt {
+      font-size: 17px;
+      font-weight: 700
+    }
+
+    .mbd {
+      padding: 22px 24px;
+      overflow-y: auto;
+      flex: 1
+    }
+
+    .mft {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 16px;
+      flex-wrap: wrap
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      border-radius: 12px;
+      padding: 12px 20px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .3);
+      z-index: 999;
+      animation: fadeIn .3s ease;
+      max-width: 360px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card)
+    }
+
+    .pgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(238px, 1fr));
+      gap: 16px
+    }
+
+    .pcard {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color .15s
+    }
+
+    .pcard:hover {
+      border-color: var(--ac)
+    }
+
+    .pcimg {
+      height: 95px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 54px
+    }
+
+    .pcb {
+      padding: 14px
+    }
+
+    .pcn {
+      font-weight: 700;
+      font-size: 15px
+    }
+
+    .pcsub {
+      font-size: 12px;
+      color: var(--tm);
+      margin-top: 2px
+    }
+
+    .pcmeta {
+      display: flex;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ts);
+      margin: 8px 0;
+      flex-wrap: wrap
+    }
+
+    .pcft {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px
+    }
+
+    .ppr {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ac)
+    }
+
+    .gstno {
+      font-size: 11px;
+      color: var(--gr);
+      margin-top: 2px
+    }
+
+    .poswrap {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 20px;
+      height: calc(100vh - 135px);
+      min-height: 520px
+    }
+
+    .posL {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden
+    }
+
+    .prosgrid {
+      flex: 1;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 8px;
+      align-content: start;
+      padding-bottom: 8px
+    }
+
+    .procard {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all .15s
+    }
+
+    .procard:hover {
+      border-color: var(--ac);
+      background: var(--ch)
+    }
+
+    .proemo {
+      font-size: 30px;
+      text-align: center;
+      margin-bottom: 6px
+    }
+
+    .proname {
+      font-weight: 600;
+      font-size: 13px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
+    .prostock {
+      font-size: 11px;
+      color: var(--tm);
+      margin: 3px 0
+    }
+
+    .proprice {
+      font-weight: 800;
+      color: var(--ac);
+      font-size: 14px
+    }
+
+    .cartpanel {
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--bd);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden
+    }
+
+    .carth {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--bd);
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0
+    }
+
+    .cartcu {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--bd);
+      flex-shrink: 0
+    }
+
+    .cartit {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 14px
+    }
+
+    .citem {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--bd)
+    }
+
+    .ciem {
+      font-size: 20px;
+      flex-shrink: 0
+    }
+
+    .cii {
+      flex: 1;
+      min-width: 0
+    }
+
+    .cin {
+      font-weight: 600;
+      font-size: 13px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
+    .cip {
+      font-size: 11px;
+      color: var(--tm)
+    }
+
+    .qc {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0
+    }
+
+    .qb {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--bd);
+      background: var(--ch);
+      color: var(--tx);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px
+    }
+
+    .qv {
+      font-size: 14px;
+      font-weight: 700;
+      min-width: 20px;
+      text-align: center
+    }
+
+    .ctot {
+      font-weight: 700;
+      font-size: 13px;
+      min-width: 58px;
+      text-align: right;
+      flex-shrink: 0
+    }
+
+    .crem {
+      background: none;
+      border: none;
+      color: var(--rd);
+      font-size: 16px;
+      padding: 2px;
+      flex-shrink: 0
+    }
+
+    .csumm {
+      padding: 10px 14px;
+      border-top: 1px solid var(--bd);
+      flex-shrink: 0
+    }
+
+    .srow {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 5px;
+      align-items: center
+    }
+
+    .stot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 800;
+      padding-top: 8px;
+      border-top: 1px solid var(--bd);
+      margin-bottom: 10px
+    }
+
+    .stot span:last-child {
+      color: var(--ac)
+    }
+
+    .cempty {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--tm);
+      font-size: 13px
+    }
+
+    .bchart {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px
+    }
+
+    .bcol {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px
+    }
+
+    .blbl {
+      font-size: 10px;
+      color: var(--tm);
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      max-height: 48px;
+      overflow: hidden
+    }
+
+    .bbar {
+      width: 100%;
+      background: var(--ac);
+      border-radius: 4px 4px 0 0;
+      transition: height .5s;
+      position: relative;
+      min-height: 2px
+    }
+
+    .bval {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 9px;
+      color: var(--tm);
+      white-space: nowrap
+    }
+
+    .ptbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap
+    }
+
+    .swrap {
+      position: relative;
+      flex: 1;
+      min-width: 180px
+    }
+
+    .sico {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--tm);
+      font-size: 15px;
+      pointer-events: none
+    }
+
+    .sinp {
+      padding-left: 34px !important
+    }
+
+    .sgap {
+      display: flex;
+      flex-direction: column;
+      gap: 20px
+    }
+
+    .twocol {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px
+    }
+
+    .lsalert {
+      background: rgba(245, 158, 11, .1);
+      border: 1px solid rgba(245, 158, 11, .3);
+      border-radius: 12px;
+      padding: 14px 18px
+    }
+
+    .invwrap {
+      font-family: monospace;
+      font-size: 14px;
+      line-height: 1.7
+    }
+
+    .invhdr {
+      text-align: center;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed var(--bd)
+    }
+
+    .invstore {
+      font-size: 20px;
+      font-weight: 800;
+      font-family: 'Playfair Display', serif
+    }
+
+    .plbox {
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    .tagrow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px
+    }
+
+    .infobox {
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px
+    }
+
+    .infobox.green {
+      background: rgba(34, 197, 94, .1);
+      border: 1px solid rgba(34, 197, 94, .3);
+      color: #22c55e
+    }
+
+    .infobox.blue {
+      background: rgba(59, 130, 246, .1);
+      border: 1px solid rgba(59, 130, 246, .3);
+      color: #3b82f6
+    }
+
+    .infobox.orange {
+      background: rgba(245, 158, 11, .1);
+      border: 1px solid rgba(245, 158, 11, .3);
+      color: #f59e0b
+    }
+
+    /* ======== MOBILE RESPONSIVENESS ======== */
+    @media (max-width: 768px) {
+      #sb {
+        position: fixed;
+        transform: translateX(-100%);
+        width: 260px !important;
+      }
+
+      #sb.mob-open {
+        transform: translateX(0);
+      }
+
+      .sb-overlay.open {
+        display: block;
+      }
+
+      #bar {
+        padding: 12px 16px;
+      }
+
+      .bar-title {
+        font-size: 16px;
+      }
+
+      #pg {
+        padding: 16px;
+      }
+
+      .twocol,
+      .fg2 {
+        grid-template-columns: 1fr;
+      }
+
+      .sgrid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      }
+
+      .pgrid {
+        grid-template-columns: repeat(auto-fill, minmax(100%, 1fr));
+      }
+
+      .ptbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .ptbar .swrap,
+      .ptbar select,
+      .ptbar button,
+      .btn {
+        width: 100%;
+      }
+
+      .ptbar>div {
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .btn.bsm {
+        flex: 1;
+      }
+
+      .poswrap {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+      }
+
+      .posL {
+        height: 55vh;
+        min-height: 400px;
+        flex: none;
+      }
+
+      .cartpanel {
+        height: auto;
+        min-height: 400px;
+      }
+
+      .mb {
+        height: 100%;
+        max-height: 100vh;
+        border-radius: 0;
+      }
+
+      .mbd {
+        padding: 16px;
+      }
+
+      .toast {
+        left: 20px;
+        right: 20px;
+        bottom: 20px;
+        width: auto;
+        justify-content: center;
+      }
+
+      .sc {
+        padding: 16px;
+      }
+
+      .plbox {
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+      }
+
+      .invwrap {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app"></div>
+  <script>
+    const { useState, useEffect } = React;
+    const DB = { get(k) { try { const v = localStorage.getItem('vep_' + k); return v ? JSON.parse(v) : null } catch { return null } }, set(k, v) { try { localStorage.setItem('vep_' + k, JSON.stringify(v)) } catch { } } };
+    const uid = () => Date.now() + Math.floor(Math.random() * 9999);
+    const fmt = (n, c = '₹') => c + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 });
+    const fmtD = d => new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    const fmtDT = d => new Date(d).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    const todayS = () => new Date().toISOString().slice(0, 10);
+    const monthS = () => new Date().toISOString().slice(0, 7);
+    const mkBill = (pfx, n) => pfx + '-' + new Date().getFullYear() + '-' + String(n + 1).padStart(5, '0');
+    const EMAP = { Dog: '🐕', Cat: '🐈', Bird: '🦜', Fish: '🐟', Rabbit: '🐰', Hamster: '🐹', Reptile: '🦎', Other: '🐾' };
+    function drange(p) { const now = new Date(); if (p === 'today') { const s = new Date(now); s.setHours(0, 0, 0, 0); return { s, e: new Date() } } if (p === 'week') { const s = new Date(now); s.setDate(now.getDate() - 6); s.setHours(0, 0, 0, 0); return { s, e: new Date() } } if (p === 'month') { return { s: new Date(now.getFullYear(), now.getMonth(), 1), e: new Date() } } return { s: new Date(0), e: new Date() } }
+    const S_USERS = [{ id: 1, username: 'admin', password: 'admin123', role: 'admin', name: 'Admin', active: true }, { id: 2, username: 'staff', password: 'staff123', role: 'staff', name: 'Staff', active: true }];
+    const S_SET = { shopName: 'Our Pet Store', address: 'Visakhapatnam, Andhra Pradesh', phone: '+91 98765 43210', email: 'info@ourpetstore.com', gstPercent: 18, currency: '₹', invoicePrefix: 'OPS' };
+    const S_PETS = [{ id: 1, name: 'Golden Retriever Puppy', species: 'Dog', breed: 'Golden Retriever', age: '3 months', gender: 'Male', costPrice: 25000, sellingPrice: 35000, status: 'Available', stock: 3, image: '🐕' }, { id: 2, name: 'Persian Kitten', species: 'Cat', breed: 'Persian', age: '2 months', gender: 'Female', costPrice: 12000, sellingPrice: 18000, status: 'Available', stock: 2, image: '🐈' }, { id: 3, name: 'Indian Ringneck Parrot', species: 'Bird', breed: 'Indian Ringneck', age: '6 months', gender: 'Male', costPrice: 5000, sellingPrice: 8000, status: 'Available', stock: 5, image: '🦜' }, { id: 4, name: 'Labrador Puppy', species: 'Dog', breed: 'Labrador', age: '4 months', gender: 'Female', costPrice: 18000, sellingPrice: 26000, status: 'Available', stock: 2, image: '🐶' }, { id: 5, name: 'Siamese Cat', species: 'Cat', breed: 'Siamese', age: '5 months', gender: 'Male', costPrice: 8000, sellingPrice: 14000, status: 'Available', stock: 1, image: '🐱' }];
+    const S_ACC = [{ id: 1, name: 'Royal Canin Dog Food 10kg', category: 'Food', brand: 'Royal Canin', costPrice: 2200, sellingPrice: 2800, stock: 15, minStock: 3, unit: 'Bag' }, { id: 2, name: 'Cat Litter Box Deluxe', category: 'Hygiene', brand: 'Catit', costPrice: 800, sellingPrice: 1200, stock: 8, minStock: 2, unit: 'Piece' }, { id: 3, name: 'Dog Leash & Collar Set', category: 'Accessories', brand: 'PawPro', costPrice: 350, sellingPrice: 599, stock: 20, minStock: 5, unit: 'Set' }, { id: 4, name: 'Bird Cage Medium', category: 'Housing', brand: 'BirdHome', costPrice: 1500, sellingPrice: 2200, stock: 5, minStock: 2, unit: 'Piece' }];
+
+    // SVG icons
+    function I({ n, sz = 18 }) {
+      const P = { home: "M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z|M9 22V12h6v10", paw: "M12 2C9 2 7 4 7 7s2 5 5 5 5-2 5-5-2-5-5-5|M5 17c0-2 3-3 7-3s7 1 7 3v2H5z", box: "M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z|M3.27 6.96L12 12.01l8.73-5.05|M12 22.08V12", bill: "M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z|M14 2v6h6|M16 13H8|M16 17H8|M10 9H8", chart: "M18 20V10|M12 20V4|M6 20v-6", gear: "M12 15a3 3 0 100-6 3 3 0 000 6z|M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z", logout: "M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4|M16 17l5-5-5-5|M21 12H9", plus: "M12 5v14|M5 12h14", edit: "M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7|M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z", trash: "M3 6h18|M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2", srch: "M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0", x: "M18 6L6 18|M6 6l12 12", ok: "M20 6L9 17l-5-5", warn: "M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z|M12 9v4|M12 17h.01", prnt: "M6 9V2h12v7|M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2|M6 14h12v8H6z", dl: "M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4|M7 10l5 5 5-5|M12 15V3", eye: "M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z|M12 9a3 3 0 100 6 3 3 0 000-6z", menu: "M3 12h18|M3 6h18|M3 18h18", sun: "M12 1v2|M12 21v2|M4.22 4.22l1.42 1.42|M18.36 18.36l1.42 1.42|M1 12h2|M21 12h2|M4.22 19.78l1.42-1.42|M18.36 5.64l1.42-1.42|M12 5a7 7 0 000 14 7 7 0 000-14z", moon: "M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" };
+      const d = P[n] || 'M12 12h.01';
+      return React.createElement('svg', { width: sz, height: sz, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: '2', strokeLinecap: 'round', strokeLinejoin: 'round', style: { flexShrink: 0 } },
+        d.split('|').map((seg, i) => React.createElement('path', { key: i, d: seg })));
+    }
+
+    function Bdg({ children, color = '#7c5cfc' }) { return React.createElement('span', { className: 'bdg', style: { background: color + '20', color, border: '1px solid ' + color + '40' } }, children) }
+    function Toast({ t }) { if (!t) return null; const c = t.type === 'error' ? 'var(--rd)' : t.type === 'warn' ? 'var(--or)' : 'var(--gr)'; return React.createElement('div', { className: 'toast', style: { border: '2px solid ' + c } }, (t.type === 'error' ? '❌' : t.type === 'warn' ? '⚠️' : '✅') + ' ' + t.msg) }
+    function Modal({ open, onClose, title, children, w = 560 }) { if (!open) return null; return React.createElement('div', { className: 'mo', onClick: onClose }, React.createElement('div', { className: 'mb', style: { maxWidth: w }, onClick: e => e.stopPropagation() }, React.createElement('div', { className: 'mh' }, React.createElement('div', { className: 'mt' }, title), React.createElement('button', { className: 'btn bic bgh', style: { width: 'auto', padding: '6px' }, onClick: onClose }, React.createElement(I, { n: 'x', sz: 16 }))), React.createElement('div', { className: 'mbd' }, children))) }
+    function Fld({ label, req, err, children }) { return React.createElement('div', { className: 'fld' }, React.createElement('label', null, label, req && React.createElement('span', { className: 'req' }, ' *')), children, err && React.createElement('div', { className: 'ferr' }, err)) }
+    function Inp(p) { return React.createElement('input', { className: 'inp', ...p }) }
+    function Sel({ children, ...p }) { return React.createElement('select', { className: 'inp', ...p }, children) }
+    function BarChart({ data, h = 180 }) { if (!data || !data.length) return React.createElement('div', { style: { height: h, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--tm)', fontSize: 13 } }, 'No data yet'); const mx = Math.max(...data.map(d => d.v), 1); return React.createElement('div', { className: 'bchart', style: { height: h, alignItems: 'flex-end', padding: '0 4px', width: '100%' } }, data.map((d, i) => React.createElement('div', { key: i, className: 'bcol' }, React.createElement('span', { className: 'blbl' }, d.l), React.createElement('div', { className: 'bbar', style: { height: ((d.v / mx) * (h - 58)) + 'px' } }, d.v > 0 && React.createElement('span', { className: 'bval' }, d.v))))) }
+
+    // LOGIN
+    function Login({ onLogin, users, dark, setDark }) {
+      const [un, setUn] = useState(''); const [pw, setPw] = useState(''); const [err, setErr] = useState(''); const [loading, setLoading] = useState(false);
+      const go = () => { setLoading(true); setErr(''); setTimeout(() => { const u = users.find(u => u.username === un && u.password === pw && u.active); if (u) onLogin(u); else setErr('Invalid username or password'); setLoading(false); }, 500) };
+      return React.createElement('div', { style: { minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg)', padding: 16 } },
+        React.createElement('div', { style: { background: 'var(--card)', borderRadius: 20, padding: '40px 30px', width: '100%', maxWidth: 400, border: '1px solid var(--bd)', boxShadow: '0 24px 60px rgba(0,0,0,.4)' } },
+          React.createElement('div', { style: { textAlign: 'center', marginBottom: 28 } },
+            React.createElement('div', { style: { fontSize: 52, marginBottom: 10 } }, '🐾'),
+            React.createElement('div', { style: { fontSize: 26, fontWeight: 800, fontFamily: "'Playfair Display',serif" } }, 'Our Pet Store'),
+            React.createElement('div', { style: { fontSize: 13, color: 'var(--tm)', marginTop: 4 } }, 'Store Management System')
+          ),
+          React.createElement(Fld, { label: 'Username', req: true }, React.createElement(Inp, { value: un, onChange: e => setUn(e.target.value), placeholder: 'admin', autoFocus: true })),
+          React.createElement(Fld, { label: 'Password', req: true }, React.createElement(Inp, { type: 'password', value: pw, onChange: e => setPw(e.target.value), placeholder: '••••••••', onKeyDown: e => e.key === 'Enter' && go() })),
+          err && React.createElement('div', { style: { background: 'rgba(239,68,68,.15)', border: '1px solid var(--rd)', borderRadius: 8, padding: '9px 13px', fontSize: 13, color: 'var(--rd)', marginBottom: 14 } }, '🚫 ' + err),
+          React.createElement('button', { className: 'btn bpr bfw blg', onClick: go, disabled: loading }, loading ? 'Signing in…' : 'Sign In'),
+          React.createElement('div', { style: { marginTop: 18, padding: 12, background: 'var(--ch)', borderRadius: 10, fontSize: 12, color: 'var(--tm)' } },
+            React.createElement('div', null, React.createElement('b', null, 'Admin:'), ' admin / admin123'),
+            React.createElement('div', null, React.createElement('b', null, 'Staff:'), ' staff / staff123')
+          ),
+          React.createElement('button', { onClick: () => setDark(d => !d), style: { marginTop: 14, width: '100%', background: 'none', border: 'none', color: 'var(--tm)', fontSize: 13 } }, dark ? '☀️ Light Mode' : '🌙 Dark Mode')
+        )
+      );
+    }
+
+    // DASHBOARD
+    function Dash({ pets, acc, bills, settings }) {
+      const C = settings.currency;
+      const tB = bills.filter(b => b.date.slice(0, 10) === todayS()), mB = bills.filter(b => b.date.slice(0, 7) === monthS());
+      const tS = tB.reduce((s, b) => s + b.total, 0), mS = mB.reduce((s, b) => s + b.total, 0);
+      const totR = bills.reduce((s, b) => s + b.total, 0), totC = bills.reduce((s, b) => s + (b.items || []).reduce((ss, i) => ss + (i.costPrice || 0) * i.qty, 0), 0);
+      const profit = totR - totC, lowStock = acc.filter(a => a.stock <= a.minStock);
+      const last7 = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - (6 - i)); const k = d.toISOString().slice(0, 10); return { l: d.toLocaleDateString('en', { weekday: 'short' }), v: Math.round(bills.filter(b => b.date.slice(0, 10) === k).reduce((s, b) => s + b.total, 0)) }; });
+      const recent = [...bills].reverse().slice(0, 5);
+      const sc = (lbl, val, ico, col, sub) => React.createElement('div', { className: 'sc' }, React.createElement('div', { className: 'sci', style: { background: col + '20', color: col } }, ico), React.createElement('div', { className: 'scv' }, val), React.createElement('div', { className: 'scl' }, lbl), sub && React.createElement('div', { className: 'scl', style: { marginTop: 2 } }, sub));
+      return React.createElement('div', { className: 'sgap' },
+        React.createElement('div', { className: 'sgrid' },
+          sc('Pets in Stock', pets.reduce((s, p) => s + p.stock, 0), '🐾', '#7c5cfc', pets.filter(p => p.status === 'Available').length + ' types'),
+          sc('Accessories', acc.reduce((s, a) => s + a.stock, 0), '📦', '#3b82f6', lowStock.length > 0 ? '⚠ ' + lowStock.length + ' low' : 'All stocked'),
+          sc("Today's Sales", fmt(tS, C), '💰', '#22c55e', tB.length + ' bills'),
+          sc('Monthly Sales', fmt(mS, C), '📅', '#f59e0b', mB.length + ' bills'),
+          sc('Total Revenue', fmt(totR, C), '📈', '#e91e63'),
+          sc('Net Profit', fmt(profit, C), '💹', profit >= 0 ? '#22c55e' : '#ef4444')
+        ),
+        React.createElement('div', { className: 'twocol' },
+          React.createElement('div', { className: 'card' }, React.createElement('div', { className: 'ch' }, '📊 Last 7 Days Sales (' + C + ')'), React.createElement('div', { className: 'cb', style: { paddingTop: 0, paddingBottom: 0 } }, React.createElement(BarChart, { data: last7, h: 180 }))),
+          React.createElement('div', { className: 'card' }, React.createElement('div', { className: 'ch' }, '🐾 Pet Stock'), React.createElement('div', { className: 'cb' }, pets.slice(0, 8).map(p => React.createElement('div', { key: p.id, style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '6px 0', borderBottom: '1px solid var(--bd)' } }, React.createElement('span', { style: { fontSize: 14 } }, p.image + ' ' + p.name), React.createElement(Bdg, { color: p.stock > 0 ? '#22c55e' : '#ef4444' }, p.stock)))))
+        ),
+        lowStock.length > 0 && React.createElement('div', { className: 'lsalert' },
+          React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10, color: 'var(--or)', fontWeight: 700 } }, React.createElement(I, { n: 'warn', sz: 18 }), ' Low Stock Alerts'),
+          React.createElement('div', { className: 'tagrow' }, lowStock.map(a => React.createElement(Bdg, { key: a.id, color: '#f59e0b' }, a.name + ' — ' + a.stock + ' left')))
+        ),
+        React.createElement('div', { className: 'card' },
+          React.createElement('div', { className: 'ch' }, '🧾 Recent Bills'),
+          React.createElement('div', { className: 'twrap' },
+            React.createElement('table', null,
+              React.createElement('thead', null, React.createElement('tr', null, ['Bill #', 'Customer', 'Date', 'Total', 'Status'].map(h => React.createElement('th', { key: h }, h)))),
+              React.createElement('tbody', null,
+                recent.length === 0 ? React.createElement('tr', null, React.createElement('td', { colSpan: 5, className: 'erow' }, 'No bills yet — make your first sale!')) :
+                  recent.map(b => React.createElement('tr', { key: b.id },
+                    React.createElement('td', null, React.createElement('b', { style: { color: 'var(--ac)' } }, b.billNo)),
+                    React.createElement('td', null, b.customerName), React.createElement('td', null, fmtDT(b.date)),
+                    React.createElement('td', null, React.createElement('b', null, fmt(b.total, C))),
+                    React.createElement('td', null, React.createElement(Bdg, { color: '#22c55e' }, b.status))
+                  ))
+              )
+            )
+          )
+        )
+      );
+    }
+
+    // PETS
+    function Pets({ pets, setPets, user, showToast }) {
+      const [modal, setModal] = useState(false); const [editing, setEditing] = useState(null); const [search, setSearch] = useState(''); const [flt, setFlt] = useState('All');
+      const blank = { name: '', species: 'Dog', breed: '', age: '', gender: 'Male', costPrice: '', sellingPrice: '', stock: '', status: 'Available', description: '' };
+      const [form, setForm] = useState(blank); const [errs, setErrs] = useState({});
+      const f = (k, v) => setForm(x => ({ ...x, [k]: v }));
+      const validate = () => { const e = {}; if (!form.name.trim()) e.name = 'Required'; if (!form.costPrice || isNaN(+form.costPrice)) e.costPrice = 'Enter valid amount'; if (!form.sellingPrice || isNaN(+form.sellingPrice)) e.sellingPrice = 'Enter valid amount'; if (form.stock === '' || isNaN(+form.stock) || +form.stock < 0) e.stock = 'Enter valid qty'; setErrs(e); return !Object.keys(e).length };
+      const save = () => { if (!validate()) return; const d = { ...form, costPrice: +form.costPrice, sellingPrice: +form.sellingPrice, stock: +form.stock, image: EMAP[form.species] || '🐾' }; if (editing) { setPets(ps => ps.map(p => p.id === editing ? { ...p, ...d } : p)); showToast('Pet updated'); } else { setPets(ps => [...ps, { ...d, id: uid() }]); showToast('Pet added'); } setModal(false); };
+      const del = p => { if (!confirm('Delete ' + p.name + '?')) return; setPets(ps => ps.filter(x => x.id !== p.id)); showToast('Deleted', 'warn'); };
+      const filtered = pets.filter(p => { const ms = search.toLowerCase(); return (p.name.toLowerCase().includes(ms) || p.species.toLowerCase().includes(ms)) && (flt === 'All' || p.status === flt); });
+      return React.createElement('div', null,
+        React.createElement('div', { className: 'ptbar' },
+          React.createElement('div', { className: 'swrap' }, React.createElement('span', { className: 'sico' }, '🔍'), React.createElement('input', { className: 'inp sinp', placeholder: 'Search pets…', value: search, onChange: e => setSearch(e.target.value) })),
+          React.createElement('div', { style: { display: 'flex', gap: 6 } }, ['All', 'Available', 'Sold', 'Reserved'].map(s => React.createElement('button', { key: s, className: 'btn bsm ' + (flt === s ? 'bpr' : 'bgh'), onClick: () => setFlt(s) }, s))),
+          user.role === 'admin' && React.createElement('button', { className: 'btn bpr', onClick: () => { setEditing(null); setForm(blank); setErrs({}); setModal(true); } }, React.createElement(I, { n: 'plus', sz: 16 }), ' Add Pet')
+        ),
+        React.createElement('div', { className: 'pgrid' },
+          filtered.map(pet => React.createElement('div', { key: pet.id, className: 'pcard' },
+            React.createElement('div', { className: 'pcimg', style: { background: 'linear-gradient(135deg,var(--ac)12,var(--ac)06)' } }, pet.image),
+            React.createElement('div', { className: 'pcb' },
+              React.createElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' } },
+                React.createElement('div', null, React.createElement('div', { className: 'pcn' }, pet.name), React.createElement('div', { className: 'pcsub' }, pet.species + ' • ' + pet.breed)),
+                React.createElement(Bdg, { color: pet.status === 'Available' ? '#22c55e' : pet.status === 'Sold' ? '#ef4444' : '#f59e0b' }, pet.status)
+              ),
+              React.createElement('div', { className: 'pcmeta' }, React.createElement('span', null, '🎂 ' + pet.age), React.createElement('span', null, '⚧ ' + pet.gender), React.createElement('span', null, '📦 ' + pet.stock)),
+              React.createElement('div', { className: 'pcft' },
+                React.createElement('div', null, React.createElement('div', { className: 'ppr' }, fmt(pet.sellingPrice)), React.createElement('div', { className: 'gstno' }, '✅ GST Exempt')),
+                user.role === 'admin' && React.createElement('div', { style: { display: 'flex', gap: 6 } },
+                  React.createElement('button', { className: 'btn bsm bgh bic', style: { width: 'auto', padding: '6px' }, onClick: () => { setEditing(pet.id); setForm({ ...pet }); setErrs({}); setModal(true); } }, React.createElement(I, { n: 'edit', sz: 14 })),
+                  React.createElement('button', { className: 'btn bsm bdn bic', style: { width: 'auto', padding: '6px' }, onClick: () => del(pet) }, React.createElement(I, { n: 'trash', sz: 14 }))
+                )
+              )
+            )
+          )),
+          filtered.length === 0 && React.createElement('div', { style: { gridColumn: '1/-1', textAlign: 'center', padding: 60, color: 'var(--tm)' } }, React.createElement('div', { style: { fontSize: 48, marginBottom: 12 } }, '🐾'), 'No pets found')
+        ),
+        React.createElement(Modal, { open: modal, onClose: () => setModal(false), title: editing ? 'Edit Pet' : 'Add New Pet', w: 580 },
+          React.createElement('div', { className: 'infobox green' }, '✅ Pets (live animals) are GST-exempt. Price entered is the final price — no GST will be added.'),
+          React.createElement('div', { className: 'fg2' },
+            React.createElement(Fld, { label: 'Pet Name', req: true, err: errs.name }, React.createElement(Inp, { value: form.name, onChange: e => f('name', e.target.value), placeholder: 'e.g. Golden Retriever Puppy' })),
+            React.createElement(Fld, { label: 'Species' }, React.createElement(Sel, { value: form.species, onChange: e => f('species', e.target.value) }, ['Dog', 'Cat', 'Bird', 'Fish', 'Rabbit', 'Hamster', 'Reptile', 'Other'].map(s => React.createElement('option', { key: s }, s)))),
+            React.createElement(Fld, { label: 'Breed' }, React.createElement(Inp, { value: form.breed, onChange: e => f('breed', e.target.value), placeholder: 'Breed' })),
+            React.createElement(Fld, { label: 'Age' }, React.createElement(Inp, { value: form.age, onChange: e => f('age', e.target.value), placeholder: 'e.g. 3 months' })),
+            React.createElement(Fld, { label: 'Gender' }, React.createElement(Sel, { value: form.gender, onChange: e => f('gender', e.target.value) }, ['Male', 'Female', 'N/A'].map(g => React.createElement('option', { key: g }, g)))),
+            React.createElement(Fld, { label: 'Status' }, React.createElement(Sel, { value: form.status, onChange: e => f('status', e.target.value) }, ['Available', 'Reserved', 'Sold'].map(s => React.createElement('option', { key: s }, s)))),
+            React.createElement(Fld, { label: 'Cost Price (₹)', req: true, err: errs.costPrice }, React.createElement(Inp, { type: 'number', value: form.costPrice, onChange: e => f('costPrice', e.target.value) })),
+            React.createElement(Fld, { label: 'Selling Price (₹)', req: true, err: errs.sellingPrice }, React.createElement(Inp, { type: 'number', value: form.sellingPrice, onChange: e => f('sellingPrice', e.target.value) })),
+            React.createElement(Fld, { label: 'Stock Qty', req: true, err: errs.stock }, React.createElement(Inp, { type: 'number', value: form.stock, onChange: e => f('stock', e.target.value) }))
+          ),
+          React.createElement(Fld, { label: 'Description' }, React.createElement('textarea', { className: 'inp', value: form.description || '', onChange: e => f('description', e.target.value), placeholder: 'Description…' })),
+          React.createElement('div', { className: 'mft' }, React.createElement('button', { className: 'btn bgh', onClick: () => setModal(false) }, 'Cancel'), React.createElement('button', { className: 'btn bpr', onClick: save }, React.createElement(I, { n: 'ok', sz: 16 }), editing ? 'Update Pet' : 'Add Pet'))
+        )
+      );
+    }
+
+    // ACCESSORIES
+    function Accs({ acc, setAcc, user, showToast, settings }) {
+      const [modal, setModal] = useState(false); const [editing, setEditing] = useState(null); const [search, setSearch] = useState(''); const [catF, setCatF] = useState('All');
+      const blank = { name: '', category: 'Food', brand: '', costPrice: '', sellingPrice: '', stock: '', minStock: '5', unit: 'Piece', description: '' };
+      const [form, setForm] = useState(blank); const [errs, setErrs] = useState({});
+      const cats = ['Food', 'Hygiene', 'Accessories', 'Housing', 'Medicine', 'Toys', 'Other'];
+      const f = (k, v) => setForm(x => ({ ...x, [k]: v }));
+      const validate = () => { const e = {}; if (!form.name.trim()) e.name = 'Required'; if (!form.costPrice || isNaN(+form.costPrice)) e.costPrice = 'Enter valid amount'; if (!form.sellingPrice || isNaN(+form.sellingPrice)) e.sellingPrice = 'Enter valid amount'; if (form.stock === '' || isNaN(+form.stock) || +form.stock < 0) e.stock = 'Enter valid qty'; setErrs(e); return !Object.keys(e).length };
+      const save = () => { if (!validate()) return; const d = { ...form, costPrice: +form.costPrice, sellingPrice: +form.sellingPrice, stock: +form.stock, minStock: +form.minStock || 3 }; if (editing) { setAcc(as => as.map(a => a.id === editing ? { ...a, ...d } : a)); showToast('Accessory updated'); } else { setAcc(as => [...as, { ...d, id: uid() }]); showToast('Accessory added'); } setModal(false); };
+      const del = a => { if (!confirm('Delete ' + a.name + '?')) return; setAcc(as => as.filter(x => x.id !== a.id)); showToast('Deleted', 'warn'); };
+      const gstR = settings.gstPercent / 100;
+      const filtered = acc.filter(a => { const ms = search.toLowerCase(); return (a.name.toLowerCase().includes(ms) || a.brand?.toLowerCase().includes(ms)) && (catF === 'All' || a.category === catF); });
+      return React.createElement('div', null,
+        React.createElement('div', { className: 'infobox blue' }, '📦 GST (' + settings.gstPercent + '%) is charged on accessories only. Pets are always GST-exempt.'),
+        React.createElement('div', { className: 'ptbar' },
+          React.createElement('div', { className: 'swrap' }, React.createElement('span', { className: 'sico' }, '🔍'), React.createElement('input', { className: 'inp sinp', placeholder: 'Search accessories…', value: search, onChange: e => setSearch(e.target.value) })),
+          React.createElement(Sel, { value: catF, onChange: e => setCatF(e.target.value) }, ['All', ...cats].map(c => React.createElement('option', { key: c }, c))),
+          user.role === 'admin' && React.createElement('button', { className: 'btn bpr', onClick: () => { setEditing(null); setForm(blank); setErrs({}); setModal(true); } }, React.createElement(I, { n: 'plus', sz: 16 }), ' Add Accessory')
+        ),
+        React.createElement('div', { className: 'card' },
+          React.createElement('div', { className: 'twrap' },
+            React.createElement('table', null,
+              React.createElement('thead', null, React.createElement('tr', null, ['Product', 'Brand', 'Category', 'Cost', 'Price (excl.GST)', 'Price +GST(' + settings.gstPercent + '%)', 'Stock', 'Actions'].map(h => React.createElement('th', { key: h }, h)))),
+              React.createElement('tbody', null,
+                filtered.length === 0 ? React.createElement('tr', null, React.createElement('td', { colSpan: 8, className: 'erow' }, 'No accessories found')) :
+                  filtered.map(a => {
+                    const pg = a.sellingPrice * (1 + gstR); return React.createElement('tr', { key: a.id },
+                      React.createElement('td', null, React.createElement('b', null, a.name)), React.createElement('td', null, a.brand || '—'),
+                      React.createElement('td', null, React.createElement(Bdg, { color: '#3b82f6' }, a.category)),
+                      React.createElement('td', null, fmt(a.costPrice)), React.createElement('td', null, fmt(a.sellingPrice)),
+                      React.createElement('td', null, React.createElement('b', { style: { color: 'var(--ac)' } }, fmt(pg))),
+                      React.createElement('td', null, React.createElement(Bdg, { color: a.stock <= a.minStock ? '#ef4444' : a.stock <= a.minStock * 2 ? '#f59e0b' : '#22c55e' }, a.stock + ' ' + a.unit + 's')),
+                      React.createElement('td', null, user.role === 'admin' && React.createElement('div', { style: { display: 'flex', gap: 6 } },
+                        React.createElement('button', { className: 'btn bsm bgh bic', style: { width: 'auto', padding: '6px' }, onClick: () => { setEditing(a.id); setForm({ ...a }); setErrs({}); setModal(true); } }, React.createElement(I, { n: 'edit', sz: 14 })),
+                        React.createElement('button', { className: 'btn bsm bdn bic', style: { width: 'auto', padding: '6px' }, onClick: () => del(a) }, React.createElement(I, { n: 'trash', sz: 14 }))
+                      ))
+                    )
+                  })
+              )
+            )
+          )
+        ),
+        React.createElement(Modal, { open: modal, onClose: () => setModal(false), title: editing ? 'Edit Accessory' : 'Add Accessory', w: 580 },
+          React.createElement('div', { className: 'infobox blue' }, '📦 Enter price excluding GST. GST (' + settings.gstPercent + '%) will be added automatically at billing.'),
+          React.createElement('div', { className: 'fg2' },
+            React.createElement(Fld, { label: 'Product Name', req: true, err: errs.name }, React.createElement(Inp, { value: form.name, onChange: e => f('name', e.target.value) })),
+            React.createElement(Fld, { label: 'Category' }, React.createElement(Sel, { value: form.category, onChange: e => f('category', e.target.value) }, cats.map(c => React.createElement('option', { key: c }, c)))),
+            React.createElement(Fld, { label: 'Brand' }, React.createElement(Inp, { value: form.brand, onChange: e => f('brand', e.target.value) })),
+            React.createElement(Fld, { label: 'Unit' }, React.createElement(Sel, { value: form.unit, onChange: e => f('unit', e.target.value) }, ['Piece', 'Pack', 'Bag', 'Bottle', 'Box', 'Set', 'Kg', 'Litre'].map(u => React.createElement('option', { key: u }, u)))),
+            React.createElement(Fld, { label: 'Cost Price (₹)', req: true, err: errs.costPrice }, React.createElement(Inp, { type: 'number', value: form.costPrice, onChange: e => f('costPrice', e.target.value) })),
+            React.createElement(Fld, { label: 'Selling Price (₹, excl. GST)', req: true, err: errs.sellingPrice }, React.createElement(Inp, { type: 'number', value: form.sellingPrice, onChange: e => f('sellingPrice', e.target.value) })),
+            React.createElement(Fld, { label: 'Stock Qty', req: true, err: errs.stock }, React.createElement(Inp, { type: 'number', value: form.stock, onChange: e => f('stock', e.target.value) })),
+            React.createElement(Fld, { label: 'Min Stock Alert' }, React.createElement(Inp, { type: 'number', value: form.minStock, onChange: e => f('minStock', e.target.value) }))
+          ),
+          React.createElement('div', { className: 'mft' }, React.createElement('button', { className: 'btn bgh', onClick: () => setModal(false) }, 'Cancel'), React.createElement('button', { className: 'btn bpr', onClick: save }, editing ? 'Update' : 'Add Accessory'))
+        )
+      );
+    }
+
+    // ═══ BILLING — GST only on accessories ═══
+    function Billing({ pets, setPets, acc, setAcc, bills, setBills, settings, user, showToast }) {
+      const [cart, setCart] = useState([]); const [cust, setCust] = useState({ name: '', phone: '', email: '' }); const [disc, setDisc] = useState(0); const [pay, setPay] = useState('Cash'); const [tab, setTab] = useState('pets'); const [search, setSearch] = useState(''); const [invBill, setInvBill] = useState(null);
+      const C = settings.currency, gstRate = settings.gstPercent / 100;
+
+      // ── GST RULE: only accessories get taxed ──
+      const petsAmt = cart.filter(i => i.type === 'pet').reduce((s, i) => s + i.price * i.qty, 0);
+      const accAmt = cart.filter(i => i.type === 'acc').reduce((s, i) => s + i.price * i.qty, 0);
+      const subtotal = petsAmt + accAmt;
+      const discAmt = (subtotal * Math.min(+disc || 0, 100)) / 100;
+      const discRatio = subtotal > 0 ? discAmt / subtotal : 0;
+      const accAfterDisc = accAmt * (1 - discRatio);
+      const gstAmt = accAfterDisc * gstRate;  // ← GST ONLY on accessories
+      const total = subtotal - discAmt + gstAmt;
+
+      const avPets = pets.filter(p => p.status === 'Available' && p.stock > 0);
+      const sp = avPets.filter(p => p.name.toLowerCase().includes(search.toLowerCase()) || p.species.toLowerCase().includes(search.toLowerCase()));
+      const sa = acc.filter(a => a.stock > 0 && (a.name.toLowerCase().includes(search.toLowerCase()) || a.category.toLowerCase().includes(search.toLowerCase())));
+
+      const addItem = item => { const ex = cart.find(c => c.id === item.id && c.type === item.type); if (ex) { if (ex.qty >= item.stock) return showToast('Max stock reached', 'warn'); setCart(cs => cs.map(c => c.id === item.id && c.type === item.type ? { ...c, qty: c.qty + 1 } : c)); } else setCart(cs => [...cs, { ...item, qty: 1 }]); };
+      const remItem = (id, tp) => setCart(cs => cs.filter(c => !(c.id === id && c.type === tp)));
+      const updQty = (id, tp, q) => { if (q < 1) return remItem(id, tp); setCart(cs => cs.map(c => c.id === id && c.type === tp ? { ...c, qty: q } : c)); };
+
+      const checkout = () => {
+        if (!cart.length) return showToast('Cart is empty', 'error');
+        if (!cust.name.trim()) return showToast('Enter customer name', 'error');
+        const no = mkBill(settings.invoicePrefix, bills.length), now = new Date().toISOString();
+        const items = cart.map(i => ({ ...i, costPrice: i.costPrice || 0 }));
+        const bill = { id: uid(), billNo: no, customerName: cust.name, customerPhone: cust.phone, customerEmail: cust.email, date: now, items, petsTotal: petsAmt, accTotal: accAmt, subtotal, discount: discAmt, gst: gstAmt, gstRate: settings.gstPercent, total, paymentMethod: pay, status: 'Paid', createdBy: user.name };
+        const np = [...pets], na = [...acc];
+        items.forEach(item => { if (item.type === 'pet') { const idx = np.findIndex(p => p.id === item.id); if (idx >= 0) np[idx] = { ...np[idx], stock: Math.max(0, np[idx].stock - item.qty), status: np[idx].stock - item.qty <= 0 ? 'Sold' : 'Available' }; } else { const idx = na.findIndex(a => a.id === item.id); if (idx >= 0) na[idx] = { ...na[idx], stock: Math.max(0, na[idx].stock - item.qty) }; } });
+        setPets(np); setAcc(na); setBills(bs => [...bs, bill]); setCart([]); setCust({ name: '', phone: '', email: '' }); setDisc(0); setInvBill(bill); showToast('Bill ' + no + ' created! ✅');
+      };
+
+      const Pc = ({ item }) => React.createElement('div', { className: 'procard', onClick: () => addItem(item) },
+        React.createElement('div', { className: 'proemo' }, item.image),
+        React.createElement('div', { className: 'proname' }, item.name),
+        React.createElement('div', { className: 'prostock', style: { color: item.type === 'pet' ? 'var(--gr)' : 'var(--or)' } }, item.type === 'pet' ? '✅ No GST' : '📦 +GST ' + settings.gstPercent + '%'),
+        React.createElement('div', { className: 'proprice' }, fmt(item.price, C))
+      );
+
+      return React.createElement('div', { className: 'poswrap' },
+        React.createElement('div', { className: 'posL' },
+          React.createElement('div', { style: { display: 'flex', gap: 8, alignItems: 'center', flexShrink: 0, flexWrap: 'wrap' } },
+            React.createElement('button', { className: 'btn bsm ' + (tab === 'pets' ? 'bpr' : 'bgh'), onClick: () => setTab('pets') }, '🐾 Pets (' + avPets.length + ')'),
+            React.createElement('button', { className: 'btn bsm ' + (tab === 'acc' ? 'bpr' : 'bgh'), onClick: () => setTab('acc') }, '📦 Acc (' + acc.filter(a => a.stock > 0).length + ')'),
+            React.createElement('input', { className: 'inp', placeholder: 'Search…', value: search, onChange: e => setSearch(e.target.value), style: { flex: 1, minWidth: 140 } })
+          ),
+          React.createElement('div', { style: { fontSize: 12, color: 'var(--tm)', flexShrink: 0, paddingBottom: 4 } }, tab === 'pets' ? '🐾 Pets are GST-exempt — no tax will be added.' : '📦 Accessories attract ' + settings.gstPercent + '% GST — shown separately in bill.'),
+          React.createElement('div', { className: 'prosgrid' }, tab === 'pets' ? sp.map(p => React.createElement(Pc, { key: p.id, item: { id: p.id, name: p.name, price: p.sellingPrice, costPrice: p.costPrice, stock: p.stock, type: 'pet', image: p.image } })) : sa.map(a => React.createElement(Pc, { key: a.id, item: { id: a.id, name: a.name, price: a.sellingPrice, costPrice: a.costPrice, stock: a.stock, type: 'acc', image: '📦' } })))
+        ),
+        React.createElement('div', { className: 'cartpanel' },
+          React.createElement('div', { className: 'carth' }, '🛒 Cart (' + cart.length + ')'),
+          React.createElement('div', { className: 'cartcu' },
+            React.createElement('input', { className: 'inp', placeholder: 'Customer name *', value: cust.name, onChange: e => setCust(c => ({ ...c, name: e.target.value })), style: { marginBottom: 6 } }),
+            React.createElement('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 } },
+              React.createElement('input', { className: 'inp', placeholder: 'Phone', value: cust.phone, onChange: e => setCust(c => ({ ...c, phone: e.target.value })) }),
+              React.createElement('input', { className: 'inp', placeholder: 'Email', value: cust.email, onChange: e => setCust(c => ({ ...c, email: e.target.value })) })
+            )
+          ),
+          React.createElement('div', { className: 'cartit' },
+            cart.length === 0 ? React.createElement('div', { className: 'cempty' }, React.createElement('div', { style: { fontSize: 38, marginBottom: 8 } }, '🛒'), 'Click products to add them') :
+              cart.map(item => React.createElement('div', { key: item.id + item.type, className: 'citem' },
+                React.createElement('div', { className: 'ciem' }, item.image),
+                React.createElement('div', { className: 'cii' }, React.createElement('div', { className: 'cin' }, item.name), React.createElement('div', { className: 'cip' }, fmt(item.price, C) + ' ' + (item.type === 'pet' ? '• ✅ No GST' : '• +GST'))),
+                React.createElement('div', { className: 'qc' }, React.createElement('button', { className: 'qb', onClick: () => updQty(item.id, item.type, item.qty - 1) }, '-'), React.createElement('span', { className: 'qv' }, item.qty), React.createElement('button', { className: 'qb', onClick: () => updQty(item.id, item.type, item.qty + 1) }, '+')),
+                React.createElement('div', { className: 'ctot' }, fmt(item.price * item.qty, C)),
+                React.createElement('button', { className: 'crem', onClick: () => remItem(item.id, item.type) }, '✕')
+              ))
+          ),
+          React.createElement('div', { className: 'csumm' },
+            petsAmt > 0 && React.createElement('div', { className: 'srow' }, React.createElement('span', { style: { color: 'var(--gr)' } }, '🐾 Pets (No GST)'), React.createElement('span', null, fmt(petsAmt, C))),
+            accAmt > 0 && React.createElement('div', { className: 'srow' }, React.createElement('span', { style: { color: 'var(--or)' } }, '📦 Accessories'), React.createElement('span', null, fmt(accAmt, C))),
+            React.createElement('div', { className: 'srow' }, React.createElement('span', { style: { color: 'var(--tm)' } }, 'Subtotal'), React.createElement('span', null, fmt(subtotal, C))),
+            React.createElement('div', { className: 'srow', style: { alignItems: 'center' } },
+              React.createElement('span', { style: { color: 'var(--tm)' } }, 'Discount %'),
+              React.createElement('input', { type: 'number', className: 'inp', value: disc, onChange: e => setDisc(e.target.value), style: { width: 65, padding: '4px 8px', textAlign: 'center' } }),
+              React.createElement('span', { style: { color: 'var(--gr)' } }, '-' + fmt(discAmt, C))
+            ),
+            React.createElement('div', { className: 'srow' }, React.createElement('span', { style: { color: 'var(--tm)' } }, 'GST ' + settings.gstPercent + '% (acc only)'), React.createElement('span', null, '+' + fmt(gstAmt, C))),
+            React.createElement('div', { className: 'stot' }, React.createElement('span', null, 'Total'), React.createElement('span', null, fmt(total, C))),
+            React.createElement(Sel, { value: pay, onChange: e => setPay(e.target.value), style: { marginBottom: 8 } }, ['Cash', 'Card', 'UPI', 'Net Banking', 'Cheque'].map(m => React.createElement('option', { key: m }, m))),
+            React.createElement('button', { className: 'btn bpr bfw blg', onClick: checkout }, React.createElement(I, { n: 'ok', sz: 18 }), ' Generate Invoice'),
+            cart.length > 0 && React.createElement('button', { className: 'btn bgh bfw', style: { marginTop: 6 }, onClick: () => setCart([]) }, 'Clear Cart')
+          )
+        ),
+        React.createElement(Modal, { open: !!invBill, onClose: () => setInvBill(null), title: '✅ Invoice Generated', w: 680 }, invBill && React.createElement(Invoice, { bill: invBill, settings, onClose: () => setInvBill(null) }))
+      );
+    }
+
+    // INVOICE
+    function Invoice({ bill, settings, onClose }) {
+      const C = settings.currency;
+      const pI = bill.items.filter(i => i.type === 'pet'), aI = bill.items.filter(i => i.type === 'acc');
+      return React.createElement('div', null,
+        React.createElement('div', { className: 'invwrap' },
+          React.createElement('div', { className: 'invhdr' },
+            React.createElement('div', { style: { fontSize: 28, marginBottom: 6 } }, '🐾'),
+            React.createElement('div', { className: 'invstore' }, settings.shopName),
+            React.createElement('div', { style: { fontSize: 12, color: 'var(--tm)', marginTop: 3 } }, settings.address),
+            React.createElement('div', { style: { fontSize: 12, color: 'var(--tm)' } }, settings.phone + ' | ' + settings.email)
+          ),
+          React.createElement('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, marginBottom: 14 } },
+            React.createElement('div', null, React.createElement('b', null, 'Bill No: '), bill.billNo),
+            React.createElement('div', null, React.createElement('b', null, 'Date: '), fmtDT(bill.date)),
+            React.createElement('div', null, React.createElement('b', null, 'Customer: '), bill.customerName),
+            React.createElement('div', null, React.createElement('b', null, 'Phone: '), bill.customerPhone || '—'),
+            React.createElement('div', null, React.createElement('b', null, 'Payment: '), bill.paymentMethod),
+            React.createElement('div', null, React.createElement('b', null, 'Status: '), React.createElement(Bdg, { color: '#22c55e' }, bill.status))
+          ),
+          // Pets section
+          pI.length > 0 && React.createElement('div', null,
+            React.createElement('div', { style: { fontWeight: 700, fontSize: 11, color: 'var(--gr)', marginBottom: 4, textTransform: 'uppercase', letterSpacing: '.08em' } }, '🐾 Live Animals — GST Exempt'),
+            React.createElement('table', { style: { width: '100%', borderCollapse: 'collapse', marginBottom: 10, fontSize: 'inherit' } },
+              React.createElement('thead', null, React.createElement('tr', null, ['Item', 'Qty', 'Price', 'Total'].map((h, i) => React.createElement('th', { key: h, style: { padding: '5px 8px', textAlign: i > 1 ? 'right' : 'left', borderBottom: '1px solid var(--bd)', fontWeight: 700 } }, h)))),
+              React.createElement('tbody', null,
+                pI.map((item, i) => React.createElement('tr', { key: i, style: { borderBottom: '1px solid var(--bd)' } },
+                  React.createElement('td', { style: { padding: '6px 8px', whiteSpace: 'normal' } }, item.image + ' ' + item.name),
+                  React.createElement('td', { style: { padding: '6px 8px', textAlign: 'center' } }, item.qty),
+                  React.createElement('td', { style: { padding: '6px 8px', textAlign: 'right' } }, fmt(item.price, C)),
+                  React.createElement('td', { style: { padding: '6px 8px', textAlign: 'right', fontWeight: 700 } }, fmt(item.price * item.qty, C))
+                )),
+                React.createElement('tr', null,
+                  React.createElement('td', { colSpan: 3, style: { padding: '5px 8px', textAlign: 'right', fontSize: 12, color: 'var(--gr)', fontStyle: 'italic' } }, 'Pets Subtotal (No GST)'),
+                  React.createElement('td', { style: { padding: '5px 8px', textAlign: 'right', fontWeight: 700 } }, fmt(bill.petsTotal || pI.reduce((s, i) => s + i.price * i.qty, 0), C))
+                )
+              )
+            )
+          ),
+          // Accessories section
+          aI.length > 0 && React.createElement('div', null,
+            React.createElement('div', { style: { fontWeight: 700, fontSize: 11, color: 'var(--or)', marginBottom: 4, textTransform: 'uppercase', letterSpacing: '.08em' } }, '📦 Accessories — GST ' + (bill.gstRate || settings.gstPercent) + '% applicable'),
+            React.createElement('table', { style: { width: '100%', borderCollapse: 'collapse', marginBottom: 10, fontSize: 'inherit' } },
+              React.createElement('thead', null, React.createElement('tr', null, ['Item', 'Qty', 'Price', 'Total'].map((h, i) => React.createElement('th', { key: h, style: { padding: '5px 8px', textAlign: i > 1 ? 'right' : 'left', borderBottom: '1px solid var(--bd)', fontWeight: 700 } }, h)))),
+              React.createElement('tbody', null,
+                aI.map((item, i) => React.createElement('tr', { key: i, style: { borderBottom: '1px solid var(--bd)' } },
+                  React.createElement('td', { style: { padding: '6px 8px', whiteSpace: 'normal' } }, item.image + ' ' + item.name),
+                  React.createElement('td', { style: { padding: '6px 8px', textAlign: 'center' } }, item.qty),
+                  React.createElement('td', { style: { padding: '6px 8px', textAlign: 'right' } }, fmt(item.price, C)),
+                  React.createElement('td', { style: { padding: '6px 8px', textAlign: 'right', fontWeight: 700 } }, fmt(item.price * item.qty, C))
+                )),
+                React.createElement('tr', null,
+                  React.createElement('td', { colSpan: 3, style: { padding: '5px 8px', textAlign: 'right', fontSize: 12, color: 'var(--or)', fontStyle: 'italic' } }, 'Accessories Subtotal (excl. GST)'),
+                  React.createElement('td', { style: { padding: '5px 8px', textAlign: 'right', fontWeight: 700 } }, fmt(bill.accTotal || aI.reduce((s, i) => s + i.price * i.qty, 0), C))
+                )
+              )
+            )
+          ),
+          // Summary
+          React.createElement('div', { style: { borderTop: '2px dashed var(--bd)', paddingTop: 10 } },
+            React.createElement('div', { style: { display: 'flex', justifyContent: 'space-between', marginBottom: 4 } }, React.createElement('span', null, 'Subtotal'), React.createElement('span', null, fmt(bill.subtotal, C))),
+            bill.discount > 0 && React.createElement('div', { style: { display: 'flex', justifyContent: 'space-between', marginBottom: 4, color: 'var(--gr)' } }, React.createElement('span', null, 'Discount'), React.createElement('span', null, '-' + fmt(bill.discount, C))),
+            React.createElement('div', { style: { display: 'flex', justifyContent: 'space-between', marginBottom: 4 } }, React.createElement('span', null, 'GST ' + (bill.gstRate || settings.gstPercent) + '% (on accessories only)'), React.createElement('span', null, '+' + fmt(bill.gst, C))),
+            bill.gst === 0 && React.createElement('div', { style: { fontSize: 11, color: 'var(--tm)', marginBottom: 4 } }, '* No accessories in this bill — GST ₹0.00'),
+            React.createElement('div', { style: { display: 'flex', justifyContent: 'space-between', fontWeight: 800, fontSize: 18, marginTop: 8, paddingTop: 8, borderTop: '1px solid var(--bd)' } }, React.createElement('span', null, 'GRAND TOTAL'), React.createElement('span', { style: { color: 'var(--ac)' } }, fmt(bill.total, C)))
+          ),
+          React.createElement('div', { style: { textAlign: 'center', marginTop: 14, fontSize: 12, color: 'var(--tm)', borderTop: '1px dashed var(--bd)', paddingTop: 12 } }, 'Thank you for shopping at ' + settings.shopName + '! 🐾\nCall: ' + settings.phone)
+        ),
+        React.createElement('div', { className: 'mft np' },
+          React.createElement('button', { className: 'btn bgh', onClick: onClose }, 'Close'),
+          React.createElement('button', { className: 'btn bpr', onClick: () => window.print() }, React.createElement(I, { n: 'prnt', sz: 16 }), ' Print Invoice')
+        )
+      );
+    }
+
+    // BILL HISTORY
+    function History({ bills, settings }) {
+      const [search, setSearch] = useState(''); const [sel, setSel] = useState(null);
+      const filtered = [...bills].reverse().filter(b => b.billNo.toLowerCase().includes(search.toLowerCase()) || b.customerName.toLowerCase().includes(search.toLowerCase()));
+      return React.createElement('div', null,
+        React.createElement('input', { className: 'inp', placeholder: 'Search bill number or customer…', value: search, onChange: e => setSearch(e.target.value), style: { width: '100%', maxWidth: 400, marginBottom: 16 } }),
+        React.createElement('div', { className: 'card' },
+          React.createElement('div', { className: 'twrap' },
+            React.createElement('table', null,
+              React.createElement('thead', null, React.createElement('tr', null, ['Bill #', 'Customer', 'Phone', 'Date', 'Pets', 'Acc', 'GST(Acc)', 'Total', 'Pay', 'View'].map(h => React.createElement('th', { key: h }, h)))),
+              React.createElement('tbody', null,
+                filtered.length === 0 ? React.createElement('tr', null, React.createElement('td', { colSpan: 10, className: 'erow' }, 'No bills yet')) :
+                  filtered.map(b => React.createElement('tr', { key: b.id },
+                    React.createElement('td', null, React.createElement('b', { style: { color: 'var(--ac)' } }, b.billNo)),
+                    React.createElement('td', null, b.customerName), React.createElement('td', null, b.customerPhone || '—'),
+                    React.createElement('td', null, fmtDT(b.date)),
+                    React.createElement('td', null, React.createElement('span', { style: { color: 'var(--gr)' } }, fmt(b.petsTotal || 0, settings.currency))),
+                    React.createElement('td', null, fmt(b.accTotal || 0, settings.currency)),
+                    React.createElement('td', null, React.createElement('span', { style: { color: 'var(--or)' } }, fmt(b.gst, settings.currency))),
+                    React.createElement('td', null, React.createElement('b', null, fmt(b.total, settings.currency))),
+                    React.createElement('td', null, b.paymentMethod),
+                    React.createElement('td', null, React.createElement('button', { className: 'btn bsm bgh', style: { width: 'auto', padding: '6px' }, onClick: () => setSel(b) }, React.createElement(I, { n: 'eye', sz: 14 })))
+                  ))
+              )
+            )
+          )
+        ),
+        React.createElement(Modal, { open: !!sel, onClose: () => setSel(null), title: 'Invoice — ' + (sel?.billNo || ''), w: 680 }, sel && React.createElement(Invoice, { bill: sel, settings, onClose: () => setSel(null) }))
+      );
+    }
+
+    // REPORTS
+    function Reports({ bills, settings }) {
+      const [period, setPeriod] = useState('month'); const C = settings.currency;
+      const { s, e } = drange(period); const filt = bills.filter(b => { const d = new Date(b.date); return d >= s && d <= e; });
+      const rev = filt.reduce((x, b) => x + b.total, 0), cost = filt.reduce((x, b) => x + (b.items || []).reduce((xx, i) => xx + (i.costPrice || 0) * i.qty, 0), 0), profit = rev - cost;
+      const tax = filt.reduce((x, b) => x + (b.gst || 0), 0), discT = filt.reduce((x, b) => x + (b.discount || 0), 0);
+      const petRev = filt.reduce((x, b) => x + (b.petsTotal || 0), 0), accRev = filt.reduce((x, b) => x + (b.accTotal || 0), 0);
+      const petMap = {}, accMap = {}; filt.forEach(b => (b.items || []).forEach(i => { if (i.type === 'pet') petMap[i.name] = (petMap[i.name] || 0) + i.qty; else accMap[i.name] = (accMap[i.name] || 0) + i.qty; }));
+      const topPets = Object.entries(petMap).sort((a, b) => b[1] - a[1]).slice(0, 5), topAcc = Object.entries(accMap).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      const dayMap = {}; filt.forEach(b => { const d = b.date.slice(0, 10); if (!dayMap[d]) dayMap[d] = 0; dayMap[d] += b.total; });
+      const daily = Object.entries(dayMap).sort().slice(-12).map(([d, v]) => ({ l: new Date(d).toLocaleDateString('en', { day: '2-digit', month: 'short' }), v: Math.round(v) }));
+      const expCSV = () => { const rows = [['Bill#', 'Customer', 'Date', 'Pets Rev(No GST)', 'Acc Rev', 'GST on Acc', 'Discount', 'Total', 'Payment'], ...filt.map(b => [b.billNo, b.customerName, fmtD(b.date), (b.petsTotal || 0).toFixed(2), (b.accTotal || 0).toFixed(2), b.gst.toFixed(2), b.discount.toFixed(2), b.total.toFixed(2), b.paymentMethod])]; const csv = rows.map(r => r.join(',')).join('\n'); const a = document.createElement('a'); a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv); a.download = 'OurPetStore_Report_' + period + '.csv'; a.click(); };
+      const sc = (lbl, val, ico, col) => React.createElement('div', { className: 'sc' }, React.createElement('div', { className: 'sci', style: { background: col + '20', color: col } }, ico), React.createElement('div', { className: 'scv' }, val), React.createElement('div', { className: 'scl' }, lbl));
+      return React.createElement('div', { className: 'sgap' },
+        React.createElement('div', { className: 'ptbar', style: { flexWrap: 'wrap', gap: 10 } },
+          React.createElement('span', { style: { fontWeight: 600, color: 'var(--ts)' } }, 'Period:'),
+          [['today', 'Today'], ['week', 'Week'], ['month', 'Month'], ['all', 'All Time']].map(([v, l]) => React.createElement('button', { key: v, className: 'btn bsm ' + (period === v ? 'bpr' : 'bgh'), onClick: () => setPeriod(v) }, l)),
+          React.createElement('button', { className: 'btn bsc', style: { marginLeft: 'auto' }, onClick: expCSV }, React.createElement(I, { n: 'dl', sz: 16 }), ' Export CSV')
+        ),
+        React.createElement('div', { className: 'sgrid' },
+          sc('Total Bills', filt.length, '🧾', '#7c5cfc'),
+          sc('Total Revenue', fmt(rev, C), '💰', '#22c55e'),
+          sc('Pets Revenue (No GST)', fmt(petRev, C), '🐾', '#7c5cfc'),
+          sc('Accessories Revenue', fmt(accRev, C), '📦', '#3b82f6'),
+          sc('GST Collected (Acc)', fmt(tax, C), '🏛️', '#f59e0b'),
+          sc('Net Profit', fmt(profit, C), '💹', profit >= 0 ? '#22c55e' : '#ef4444')
+        ),
+        React.createElement('div', { className: 'card' }, React.createElement('div', { className: 'ch' }, '📈 Revenue Trend (' + C + ')'), React.createElement('div', { className: 'cb' }, React.createElement(BarChart, { data: daily, h: 200 }))),
+        React.createElement('div', { className: 'twocol' },
+          React.createElement('div', { className: 'card' }, React.createElement('div', { className: 'ch' }, '🐾 Top Selling Pets'), React.createElement('div', { className: 'cb' }, topPets.length === 0 ? React.createElement('div', { style: { color: 'var(--tm)', fontSize: 13 } }, 'No pet sales yet') : topPets.map(([n, q]) => React.createElement('div', { key: n, style: { display: 'flex', justifyContent: 'space-between', padding: '6px 0', borderBottom: '1px solid var(--bd)', fontSize: 14 } }, React.createElement('span', null, n), React.createElement(Bdg, { color: 'var(--ac)' }, q + ' sold'))))),
+          React.createElement('div', { className: 'card' }, React.createElement('div', { className: 'ch' }, '📦 Top Accessories'), React.createElement('div', { className: 'cb' }, topAcc.length === 0 ? React.createElement('div', { style: { color: 'var(--tm)', fontSize: 13 } }, 'No accessory sales yet') : topAcc.map(([n, q]) => React.createElement('div', { key: n, style: { display: 'flex', justifyContent: 'space-between', padding: '6px 0', borderBottom: '1px solid var(--bd)', fontSize: 14 } }, React.createElement('span', { style: { maxWidth: '70%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, n), React.createElement(Bdg, { color: '#3b82f6' }, q + ' sold')))))
+        ),
+        React.createElement('div', { className: 'card' },
+          React.createElement('div', { className: 'ch' }, '📋 Profit & Loss Statement'),
+          React.createElement('div', { className: 'cb' },
+            React.createElement('div', { className: 'twocol' },
+              React.createElement('div', null,
+                React.createElement('div', { style: { fontWeight: 700, color: 'var(--gr)', marginBottom: 8 } }, 'INCOME'),
+                [['Pets Revenue (GST Exempt)', fmt(petRev, C)], ['Accessories Revenue (excl. GST)', fmt(accRev, C)], ['GST Collected (Accessories)', fmt(tax, C)], ['Less: Discounts', '-' + fmt(discT, C)]].map(([k, v]) => React.createElement('div', { key: k, style: { display: 'flex', justifyContent: 'space-between', padding: '5px 0', fontSize: 14, borderBottom: '1px solid var(--bd)' } }, React.createElement('span', null, k), React.createElement('span', null, v))),
+                React.createElement('div', { style: { display: 'flex', justifyContent: 'space-between', padding: '6px 0', fontSize: 14, fontWeight: 700 } }, React.createElement('span', null, 'Net Revenue'), React.createElement('span', null, fmt(rev - discT, C)))
+              ),
+              React.createElement('div', null,
+                React.createElement('div', { style: { fontWeight: 700, color: 'var(--rd)', marginBottom: 8 } }, 'EXPENSES'),
+                React.createElement('div', { style: { display: 'flex', justifyContent: 'space-between', padding: '5px 0', fontSize: 14, borderBottom: '1px solid var(--bd)' } }, React.createElement('span', null, 'Cost of Goods Sold'), React.createElement('span', null, fmt(cost, C)))
+              )
+            ),
+            React.createElement('div', { className: 'plbox', style: { background: (profit >= 0 ? '#22c55e' : '#ef4444') + '15', border: '1px solid ' + (profit >= 0 ? '#22c55e' : '#ef4444') + '40' } },
+              React.createElement('span', { style: { fontWeight: 700, fontSize: 16 } }, profit >= 0 ? 'Net Profit 🎉' : 'Net Loss'),
+              React.createElement('span', { style: { fontWeight: 800, fontSize: 22, color: profit >= 0 ? 'var(--gr)' : 'var(--rd)' } }, fmt(Math.abs(profit), C))
+            )
+          )
+        )
+      );
+    }
+
+    // SETTINGS
+    function Settings({ settings, setSettings, users, setUsers, showToast }) {
+      const [form, setForm] = useState({ ...settings }); const [uModal, setUModal] = useState(false); const [nu, setNu] = useState({ name: '', username: '', password: '', email: '', role: 'staff' }); const [ue, setUe] = useState({});
+      const f = (k, v) => setForm(x => ({ ...x, [k]: v })); const nuf = (k, v) => setNu(x => ({ ...x, [k]: v }));
+      const save = () => { setSettings(form); showToast('Settings saved ✅'); };
+      const valU = () => { const e = {}; if (!nu.name.trim()) e.name = 'Required'; if (!nu.username.trim()) e.username = 'Required'; else if (users.find(u => u.username === nu.username)) e.username = 'Username taken'; if (!nu.password || nu.password.length < 6) e.password = 'Min 6 chars'; setUe(e); return !Object.keys(e).length };
+      const addU = () => { if (!valU()) return; setUsers(us => [...us, { ...nu, id: uid(), active: true }]); setUModal(false); setNu({ name: '', username: '', password: '', email: '', role: 'staff' }); showToast('User added'); };
+      const toggleU = id => setUsers(us => us.map(u => u.id === id ? { ...u, active: !u.active } : u));
+      return React.createElement('div', { className: 'twocol' },
+        React.createElement('div', { className: 'card cb' },
+          React.createElement('div', { style: { fontWeight: 700, fontSize: 16, marginBottom: 18 } }, '🏪 Shop Configuration'),
+          React.createElement(Fld, { label: 'Shop Name' }, React.createElement(Inp, { value: form.shopName, onChange: e => f('shopName', e.target.value) })),
+          React.createElement(Fld, { label: 'Address' }, React.createElement(Inp, { value: form.address, onChange: e => f('address', e.target.value) })),
+          React.createElement(Fld, { label: 'Phone' }, React.createElement(Inp, { value: form.phone, onChange: e => f('phone', e.target.value) })),
+          React.createElement(Fld, { label: 'Email' }, React.createElement(Inp, { value: form.email, onChange: e => f('email', e.target.value) })),
+          React.createElement('div', { className: 'fg2' },
+            React.createElement(Fld, { label: 'GST % (Accessories only)' }, React.createElement(Inp, { type: 'number', value: form.gstPercent, onChange: e => f('gstPercent', +e.target.value) })),
+            React.createElement(Fld, { label: 'Invoice Prefix' }, React.createElement(Inp, { value: form.invoicePrefix, onChange: e => f('invoicePrefix', e.target.value) }))
+          ),
+          React.createElement('div', { className: 'infobox orange' }, '⚠️ GST is applied ONLY on accessories. Pets (live animals) are always GST-exempt by law.'),
+          React.createElement(Fld, { label: 'Currency' }, React.createElement(Sel, { value: form.currency, onChange: e => f('currency', e.target.value) }, ['₹', '$', '€', '£', '¥'].map(c => React.createElement('option', { key: c }, c)))),
+          React.createElement('button', { className: 'btn bpr', onClick: save }, React.createElement(I, { n: 'ok', sz: 16 }), ' Save Settings')
+        ),
+        React.createElement('div', { className: 'card cb' },
+          React.createElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 } },
+            React.createElement('div', { style: { fontWeight: 700, fontSize: 16 } }, '👥 Users'),
+            React.createElement('button', { className: 'btn bsm bpr', onClick: () => setUModal(true) }, React.createElement(I, { n: 'plus', sz: 14 }), ' Add')
+          ),
+          users.map(u => React.createElement('div', { key: u.id, style: { display: 'flex', alignItems: 'center', gap: 10, padding: '10px 0', borderBottom: '1px solid var(--bd)' } },
+            React.createElement('div', { style: { width: 36, height: 36, borderRadius: '50%', background: 'var(--ac)30', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, flexShrink: 0, fontWeight: 800 } }, u.name[0].toUpperCase()),
+            React.createElement('div', { style: { flex: 1, minWidth: 0 } }, React.createElement('div', { style: { fontWeight: 600, fontSize: 14, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } }, u.name), React.createElement('div', { style: { fontSize: 12, color: 'var(--tm)' } }, '@' + u.username + ' • ' + u.role)),
+            React.createElement(Bdg, { color: u.active ? '#22c55e' : '#ef4444' }, u.active ? 'Active' : 'Inactive'),
+            React.createElement('button', { className: 'btn bsm bgh', style: { width: 'auto', padding: '6px' }, onClick: () => toggleU(u.id) }, u.active ? React.createElement(I, { n: 'x', sz: 14 }) : React.createElement(I, { n: 'ok', sz: 14 }))
+          )),
+          React.createElement(Modal, { open: uModal, onClose: () => setUModal(false), title: 'Add New User', w: 420 },
+            React.createElement(Fld, { label: 'Full Name', req: true, err: ue.name }, React.createElement(Inp, { value: nu.name, onChange: e => nuf('name', e.target.value) })),
+            React.createElement(Fld, { label: 'Username', req: true, err: ue.username }, React.createElement(Inp, { value: nu.username, onChange: e => nuf('username', e.target.value) })),
+            React.createElement(Fld, { label: 'Password', req: true, err: ue.password }, React.createElement(Inp, { type: 'password', value: nu.password, onChange: e => nuf('password', e.target.value) })),
+            React.createElement(Fld, { label: 'Role' }, React.createElement(Sel, { value: nu.role, onChange: e => nuf('role', e.target.value) }, React.createElement('option', { value: 'staff' }, 'Staff / Cashier'), React.createElement('option', { value: 'admin' }, 'Admin'))),
+            React.createElement('div', { className: 'mft' }, React.createElement('button', { className: 'btn bgh', onClick: () => setUModal(false) }, 'Cancel'), React.createElement('button', { className: 'btn bpr', onClick: addU }, 'Add User'))
+          )
+        )
+      );
+    }
+
+    // MAIN APP
+    function App() {
+      const [dark, setDark] = useState(true); const [user, setUser] = useState(null); const [page, setPage] = useState('dashboard');
+      const [col, setCol] = useState(false); const [mobOpen, setMobOpen] = useState(false);
+      const [users, setUsers] = useState(() => DB.get('users') || S_USERS);
+      const [pets, setPets] = useState(() => DB.get('pets') || S_PETS);
+      const [acc, setAcc] = useState(() => DB.get('acc') || S_ACC);
+      const [bills, setBills] = useState(() => DB.get('bills') || []);
+      const [settings, setSettings] = useState(() => DB.get('settings') || S_SET);
+      const [toast, setToast] = useState(null);
+
+      useEffect(() => { document.body.className = dark ? '' : 'light'; }, [dark]);
+      useEffect(() => { if (user) { DB.set('users', users); DB.set('pets', pets); DB.set('acc', acc); DB.set('bills', bills); DB.set('settings', settings); } }, [users, pets, acc, bills, settings, user]);
+
+      const showToast = (msg, type = 'success') => { setToast({ msg, type }); setTimeout(() => setToast(null), 3500); };
+      const NAV = [{ id: 'dashboard', label: 'Dashboard', ico: 'home' }, { id: 'pets', label: 'Pets', ico: 'paw' }, { id: 'acc', label: 'Accessories', ico: 'box' }, { id: 'billing', label: 'Billing / POS', ico: 'bill' }, { id: 'history', label: 'Bill History', ico: 'eye' }, { id: 'reports', label: 'Reports', ico: 'chart' }, ...(user?.role === 'admin' ? [{ id: 'settings', label: 'Settings', ico: 'gear' }] : [])];
+
+      if (!user) return React.createElement(React.Fragment, null, React.createElement(Login, { onLogin: u => { setUser(u); showToast('Welcome, ' + u.name + '! 👋'); }, users, dark, setDark }), React.createElement(Toast, { t: toast }));
+
+      const lowStockAcc = acc.filter(a => a.stock <= a.minStock);
+      const pp = { pets, setPets, acc, setAcc, bills, setBills, settings, setSettings, users, setUsers, user, showToast };
+
+      return React.createElement('div', { id: 'app' },
+        React.createElement('div', { id: 'sb', className: (col ? 'col ' : '') + (mobOpen ? 'mob-open' : '') },
+          React.createElement('div', { className: 'sbl' }, React.createElement('div', { className: 'sbi' }, '🐾'), (!col || mobOpen) && React.createElement('div', null, React.createElement('div', { className: 'sbn' }, 'Our Pet Store'), React.createElement('div', { className: 'sbsub' }, 'Management System'))),
+          React.createElement('div', { className: 'sbnav' }, NAV.map(n => React.createElement('button', { key: n.id, className: 'sbbt ' + (page === n.id ? 'on' : ''), onClick: () => { setPage(n.id); setMobOpen(false); } }, React.createElement(I, { n: n.ico, sz: 18 }), (!col || mobOpen) && ' ' + n.label))),
+          React.createElement('div', { className: 'sbft' },
+            (!col || mobOpen) && React.createElement('div', { className: 'sbu' }, React.createElement('div', { style: { fontSize: 13, fontWeight: 700 } }, user.name), React.createElement('div', { style: { fontSize: 11, color: 'var(--tm)', textTransform: 'capitalize' } }, user.role)),
+            React.createElement('button', { className: 'sbact', onClick: () => setDark(d => !d) }, React.createElement(I, { n: dark ? 'sun' : 'moon', sz: 16 }), (!col || mobOpen) && (dark ? ' Light Mode' : ' Dark Mode')),
+            React.createElement('button', { className: 'sbact red', onClick: () => setUser(null) }, React.createElement(I, { n: 'logout', sz: 16 }), (!col || mobOpen) && ' Logout')
+          )
+        ),
+        React.createElement('div', { className: 'sb-overlay ' + (mobOpen ? 'open' : ''), onClick: () => setMobOpen(false) }),
+        React.createElement('div', { id: 'main' },
+          React.createElement('div', { id: 'bar' },
+            React.createElement('button', { className: 'btn bic bgh', onClick: () => { if (window.innerWidth <= 768) { setMobOpen(!mobOpen); } else { setCol(!col); } } }, React.createElement(I, { n: 'menu', sz: 18 })),
+            React.createElement('div', { className: 'bar-title' }, NAV.find(n => n.id === page)?.label || 'Dashboard'),
+            React.createElement('div', { style: { marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 10 } },
+              lowStockAcc.length > 0 && React.createElement(Bdg, { color: '#f59e0b' }, '⚠ ' + lowStockAcc.length + ' Low Stock'),
+              React.createElement('span', { style: { fontSize: 13, color: 'var(--tm)' } }, new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }))
+            )
+          ),
+          React.createElement('div', { id: 'pg' },
+            page === 'dashboard' && React.createElement(Dash, pp),
+            page === 'pets' && React.createElement(Pets, pp),
+            page === 'acc' && React.createElement(Accs, pp),
+            page === 'billing' && React.createElement(Billing, pp),
+            page === 'history' && React.createElement(History, pp),
+            page === 'reports' && React.createElement(Reports, pp),
+            page === 'settings' && user.role === 'admin' && React.createElement(Settings, pp)
+          )
+        ),
+        React.createElement(Toast, { t: toast })
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('app')).render(React.createElement(App));
+  </script>
+</body>
+
+</html>
